@@ -75,11 +75,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-5xl max-h-[94vh] sm:max-h-[90vh] flex flex-col overflow-hidden bg-[#FFFFFF] border border-[#E3DED3] shadow-[0_24px_64px_rgba(37,42,42,0.18)] rounded-xl sm:rounded-2xl text-[#252A2A] font-body focus:outline-none"
       >
-        {/* Subtle Warm Editorial Header Rule */}
+        {/* Subtle Single-Tone Editorial Header Rule */}
         <div
-          className="h-[3px] w-full shrink-0"
+          className="h-0.5 w-full shrink-0"
           style={{
-            background: `linear-gradient(90deg, ${palette.primaryHex}, ${palette.secondaryHex})`,
+            backgroundColor: palette.primaryHex,
           }}
           aria-hidden="true"
         />
@@ -87,27 +87,27 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         {/* Pinned Case Study Header */}
         <div className="shrink-0 px-5 sm:px-8 pt-5 pb-4 border-b border-[#E8E4DC] bg-[#F5F3EE]/70 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className={`font-mono text-xs font-medium tracking-[0.08em] uppercase ${palette.textAccentClass}`}>
+            <div className="flex flex-wrap items-center gap-2.5 tabular-nums">
+              <span className={`font-mono text-xs font-medium ${palette.textAccentClass}`}>
                 Project {project.projectNumber} · {project.tag}
               </span>
               <span className="text-[#D2CBC0]" aria-hidden="true">
                 /
               </span>
-              <span className="font-mono text-xs text-[#69716D]">{project.period}</span>
+              <span className="font-mono text-xs text-[#5B635F]">{project.period}</span>
             </div>
 
             <div className="flex items-center gap-3 mt-1.5">
               <h2
                 id="project-modal-title"
-                className="text-xl sm:text-2xl lg:text-[28px] font-display font-bold text-[#252A2A] tracking-[-0.02em] leading-tight"
+                className="text-xl sm:text-2xl font-display font-semibold text-[#252A2A] leading-tight"
               >
                 {project.title}
               </h2>
               <ProjectStatusDot projectId={project.id} />
             </div>
 
-            <p className="mt-1 font-body text-xs sm:text-sm text-[#69716D]">
+            <p className="mt-1 font-body text-xs sm:text-sm text-[#5B635F]">
               {project.displayTitle}
             </p>
           </div>
@@ -128,24 +128,24 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* Left Column: Overview, Approach & Key Highlights */}
             <div className="lg:col-span-6 space-y-5">
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#69716D] mb-2">
-                  Project Overview &amp; Approach
+                <h3 className="font-mono text-xs text-[#5B635F] mb-2">
+                  Project overview &amp; approach
                 </h3>
-                <p id="project-modal-desc" className="font-body text-sm sm:text-[15px] text-[#252A2A] leading-relaxed">
+                <p id="project-modal-desc" className="font-body text-sm sm:text-base text-[#252A2A] leading-relaxed">
                   {project.technicalContribution}
                 </p>
-                <p className="mt-2.5 font-body text-sm text-[#69716D] leading-relaxed">
+                <p className="mt-2.5 font-body text-sm text-[#5B635F] leading-relaxed">
                   {project.shortDescription}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#E8E4DC]">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#69716D] mb-2.5">
-                  Key Implementation Highlights
+                <h3 className="font-mono text-xs text-[#5B635F] mb-2.5">
+                  Key implementation highlights
                 </h3>
                 <ul className="space-y-2.5">
                   {project.keyHighlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#525955] leading-relaxed">
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#4A524E] leading-relaxed">
                       <IconCheck size={16} className="text-[#4A685D] shrink-0 mt-0.5" />
                       <span>{highlight}</span>
                     </li>
@@ -154,17 +154,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               </div>
 
               {/* Technical Deployment Details Accordion */}
-              <details className="rounded-lg bg-[#EDEAE2]/75 border border-[#E3DED3] p-3.5 text-sm group">
+              <details className="rounded-lg bg-[#EDEAE2]/75 border border-[#E3DED3] p-4 text-sm group">
                 <summary className="cursor-pointer font-body font-medium text-[#252A2A] hover:text-[#4A685D] transition-colors select-none list-none flex items-center justify-between gap-2 focus-visible:outline-none">
                   <span>Architecture &amp; Deployment Metadata</span>
-                  <span className="font-mono text-xs text-[#525955] group-open:hidden">+ Expand</span>
+                  <span className="font-mono text-xs text-[#4A524E] group-open:hidden">+ Expand</span>
                   <span className="font-mono text-xs text-[#4A685D] hidden group-open:inline">− Collapse</span>
                 </summary>
                 <div className="mt-3 pt-3 border-t border-[#E3DED3] space-y-2 text-xs">
-                  <p className="font-mono text-[#525955] leading-relaxed break-words">
+                  <p className="font-mono text-[#4A524E] leading-relaxed break-words">
                     {project.architectureOverview}
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[#525955]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[#4A524E]">
                     <span>
                       Status: <strong className="text-[#252A2A] font-medium">{project.status}</strong>
                     </span>
@@ -182,7 +182,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* Right Column: Authentic Preview, System Diagram & Stack */}
             <div className="lg:col-span-6 space-y-4">
               <div className="overflow-hidden rounded-xl bg-[#F5F3EE] border border-[#E3DED3]">
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#181C20]">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#EDEAE2]">
                   <img
                     src={activeMedia.src}
                     alt={activeMedia.alt}
@@ -197,10 +197,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                         type="button"
                         onClick={() => setActiveMediaIndex(idx)}
                         aria-pressed={activeMediaIndex === idx}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
                           activeMediaIndex === idx
                             ? 'bg-[#4A685D] text-white'
-                            : 'bg-white text-[#525955] hover:text-[#252A2A] border border-[#E3DED3]'
+                            : 'bg-white text-[#4A524E] hover:text-[#252A2A] border border-[#E3DED3]'
                         }`}
                       >
                         {item.caption}
@@ -213,8 +213,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               <ProjectArchitectureDiagram stages={project.architectureStages} palette={palette} />
 
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#69716D] mb-2">
-                  Technology Stack
+                <h3 className="font-mono text-xs text-[#5B635F] mb-2">
+                  Technology stack
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {project.technologies.map((tech) => (

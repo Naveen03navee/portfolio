@@ -1,6 +1,6 @@
 /**
  * @file clients/portfolio/src/components/ui/Icons.tsx
- * @description Accessible, zero-dependency SVG icon system for Naveen B's Portfolio.
+ * @description Accessible, zero-dependency SVG icon system with unified 1.5px stroke weight.
  */
 
 import React from 'react';
@@ -10,14 +10,14 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
   readonly className?: string;
 }
 
-export const IconGithub: React.FC<IconProps> = ({ size = 20, className = '', ...props }) => (
+export const IconGithub: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -29,14 +29,14 @@ export const IconGithub: React.FC<IconProps> = ({ size = 20, className = '', ...
   </svg>
 );
 
-export const IconMail: React.FC<IconProps> = ({ size = 20, className = '', ...props }) => (
+export const IconMail: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -48,14 +48,14 @@ export const IconMail: React.FC<IconProps> = ({ size = 20, className = '', ...pr
   </svg>
 );
 
-export const IconFileText: React.FC<IconProps> = ({ size = 20, className = '', ...props }) => (
+export const IconFileText: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -77,7 +77,7 @@ export const IconExternalLink: React.FC<IconProps> = ({ size = 16, className = '
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -90,14 +90,14 @@ export const IconExternalLink: React.FC<IconProps> = ({ size = 16, className = '
   </svg>
 );
 
-export const IconChevronRight: React.FC<IconProps> = ({ size = 18, className = '', ...props }) => (
+export const IconChevronRight: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -108,14 +108,14 @@ export const IconChevronRight: React.FC<IconProps> = ({ size = 18, className = '
   </svg>
 );
 
-export const IconArrowRight: React.FC<IconProps> = ({ size = 18, className = '', ...props }) => (
+export const IconArrowRight: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -127,14 +127,14 @@ export const IconArrowRight: React.FC<IconProps> = ({ size = 18, className = '',
   </svg>
 );
 
-export const IconShield: React.FC<IconProps> = ({ size = 20, className = '', ...props }) => (
+export const IconShield: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -145,14 +145,14 @@ export const IconShield: React.FC<IconProps> = ({ size = 20, className = '', ...
   </svg>
 );
 
-export const IconCheck: React.FC<IconProps> = ({ size = 18, className = '', ...props }) => (
+export const IconCheck: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.5"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -163,14 +163,14 @@ export const IconCheck: React.FC<IconProps> = ({ size = 18, className = '', ...p
   </svg>
 );
 
-export const IconClose: React.FC<IconProps> = ({ size = 18, className = '', ...props }) => (
+export const IconClose: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -182,14 +182,14 @@ export const IconClose: React.FC<IconProps> = ({ size = 18, className = '', ...p
   </svg>
 );
 
-export const IconCompass: React.FC<IconProps> = ({ size = 20, className = '', ...props }) => (
+export const IconCompass: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -201,14 +201,14 @@ export const IconCompass: React.FC<IconProps> = ({ size = 20, className = '', ..
   </svg>
 );
 
-export const IconDownload: React.FC<IconProps> = ({ size = 18, className = '', ...props }) => (
+export const IconDownload: React.FC<IconProps> = ({ size = 16, className = '', ...props }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -220,5 +220,3 @@ export const IconDownload: React.FC<IconProps> = ({ size = 18, className = '', .
     <line x1="12" y1="15" x2="12" y2="3" />
   </svg>
 );
-
-

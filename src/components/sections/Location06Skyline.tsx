@@ -26,7 +26,7 @@ export const Location06Skyline: React.FC<Location06SkylineProps> = ({
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 3000);
     } catch {
-      // Fallback
+      // Clipboard API unavailable in restricted context
     }
   };
 
@@ -34,126 +34,116 @@ export const Location06Skyline: React.FC<Location06SkylineProps> = ({
     <section
       id="location-skyline"
       aria-label="Location 06: The Skyline Destination"
-      className="min-h-screen flex items-center justify-center relative px-4 md:px-8 py-24"
+      className="space-y-6"
     >
-      <div className="w-full max-w-4xl mx-auto z-10">
-        <div className="p-8 md:p-12 rounded-3xl bg-obsidian-950/85 backdrop-blur-xl border border-white/15 shadow-2xl space-y-8">
-          {/* Header */}
-          <div className="space-y-3">
-            <p className="font-mono text-xs tracking-widest text-accent-cyan uppercase">
-              LOCATION 06 // THE SKYLINE DESTINATION
+      {/* Header */}
+      <div className="space-y-2 border-b border-white/[0.10] pb-5">
+        <p className="font-mono text-xs text-[#45D6E6] tabular-nums">
+          Station 06 · The Skyline Destination
+        </p>
+        <h2 className="text-2xl sm:text-4xl font-display font-semibold text-[#F3F2ED] leading-tight">
+          Let&apos;s build something intelligent
+        </h2>
+        <p className="text-sm font-mono text-[#A7B2C0]">
+          {PROFILE_INFO.name} · {PROFILE_INFO.roleTitle}
+        </p>
+      </div>
+
+      <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed font-body max-w-2xl">
+        Open to discussions regarding Full-Stack AI engineering, autonomous agent pipelines,
+        cloud microservice architectures, and systems engineering roles.
+      </p>
+
+      {/* Contact Direct Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Email Card */}
+        <div className="p-5 rounded-xl bg-[#141D29] border border-white/[0.10] hover:border-white/[0.18] transition-colors duration-editorial flex flex-col justify-between space-y-4">
+          <div>
+            <span className="font-mono text-xs text-[#45D6E6]">
+              Direct email
+            </span>
+            <p className="font-mono text-sm text-[#F3F2ED] font-medium mt-1.5 break-all">
+              {PROFILE_INFO.email}
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-white uppercase leading-tight">
-              LET'S BUILD SOMETHING INTELLIGENT.
-            </h2>
-            <p className="text-sm md:text-base font-mono text-titanium-300">
-              {PROFILE_INFO.name} • {PROFILE_INFO.roleTitle}
+            <p className="text-xs text-[#A7B2C0] mt-1">
+              Direct inbox inquiry via standard mailto link.
             </p>
           </div>
 
-          <p className="text-sm md:text-base text-titanium-200 leading-relaxed font-body max-w-2xl">
-            Currently open to discussions regarding Full-Stack AI engineering, autonomous agent pipelines,
-            cloud microservice architectures, and systems engineering roles.
-          </p>
-
-          {/* Contact Direct Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Email Card */}
-            <div className="p-5 rounded-2xl bg-obsidian-900/80 border border-white/10 hover:border-accent-cyan/40 transition-all flex flex-col justify-between space-y-3">
-              <div>
-                <span className="font-mono text-[10px] text-accent-cyan font-bold uppercase tracking-wider">
-                  DIRECT ELECTRONIC INQUIRY
-                </span>
-                <p className="font-mono text-sm text-white font-semibold mt-1 break-all">
-                  {PROFILE_INFO.email}
-                </p>
-                <p className="text-xs text-titanium-400 mt-1">
-                  Zero spam, direct inbox delivery via standard RFC mailto protocol.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 pt-2 border-t border-white/10">
-                <a
-                  href={`mailto:${PROFILE_INFO.email}?subject=Engineering%20Collaboration%20Inquiry`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-accent-cyan text-obsidian-950 font-mono text-xs font-bold hover:bg-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-                >
-                  <IconMail size={16} /> SEND EMAIL
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-                  aria-label="Copy email address to clipboard"
-                >
-                  {copiedEmail ? <IconCheck size={16} className="text-emerald-400" /> : 'COPY'}
-                </button>
-              </div>
-            </div>
-
-            {/* GitHub & Source Card */}
-            <div className="p-5 rounded-2xl bg-obsidian-900/80 border border-white/10 hover:border-accent-cyan/40 transition-all flex flex-col justify-between space-y-3">
-              <div>
-                <span className="font-mono text-[10px] text-accent-cyan font-bold uppercase tracking-wider">
-                  SOURCE CODE & REPOSITORIES
-                </span>
-                <p className="font-mono text-sm text-white font-semibold mt-1">
-                  github.com/{PROFILE_INFO.githubHandle}
-                </p>
-                <p className="text-xs text-titanium-400 mt-1">
-                  Open-source implementations, RAG pipelines, and full-stack modules.
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-white/10">
-                <a
-                  href={PROFILE_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-                >
-                  <IconGithub size={16} /> VISIT GITHUB PROFILE
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Actions Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+          <div className="flex items-center gap-2 pt-3 border-t border-white/[0.08]">
+            <a
+              href={`mailto:${PROFILE_INFO.email}?subject=Engineering%20Collaboration%20Inquiry`}
+              className="flex-1 cwe-btn-primary text-xs py-2"
+            >
+              <IconMail size={16} />
+              <span>Send Email</span>
+            </a>
             <button
               type="button"
-              onClick={onResumeClick}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-mono text-xs font-semibold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+              onClick={handleCopyEmail}
+              className="cwe-btn-secondary text-xs py-2"
+              aria-label="Copy email address to clipboard"
             >
-              <IconFileText size={16} className="text-accent-cyan" />
-              <span>DOWNLOAD ATS RESUME (PDF)</span>
+              {copiedEmail ? <IconCheck size={16} className="text-[#4CC38A]" /> : 'Copy'}
             </button>
-
-            <div className="flex items-center gap-4 text-xs font-mono text-titanium-400">
-              <button
-                type="button"
-                onClick={onOpenPrivacyModal}
-                className="hover:text-accent-cyan underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cyan rounded"
-              >
-                Privacy & Legal Policies
-              </button>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={onOpenCookieBanner}
-                className="hover:text-accent-cyan underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cyan rounded"
-              >
-                Cookie Preferences
-              </button>
-            </div>
           </div>
+        </div>
 
-          {/* Footer Note */}
-          <div className="text-center font-mono text-[11px] text-titanium-400 pt-4">
-            <p>NAVEEN B © 2026 // CREATIVE WEB ENGINE (CWE) CANONICAL PLATFORM</p>
-            <p className="text-[10px] text-titanium-400 mt-1">
-              $0 Infrastructure Spend • Zero Tracking Cookies by Default • Keyboard & Screen-Reader Accessible
+        {/* GitHub & Source Card */}
+        <div className="p-5 rounded-xl bg-[#141D29] border border-white/[0.10] hover:border-white/[0.18] transition-colors duration-editorial flex flex-col justify-between space-y-4">
+          <div>
+            <span className="font-mono text-xs text-[#45D6E6]">
+              Source code &amp; repositories
+            </span>
+            <p className="font-mono text-sm text-[#F3F2ED] font-medium mt-1.5">
+              github.com/{PROFILE_INFO.githubHandle}
+            </p>
+            <p className="text-xs text-[#A7B2C0] mt-1">
+              Open-source implementations, RAG pipelines, and full-stack modules.
             </p>
           </div>
+
+          <div className="pt-3 border-t border-white/[0.08]">
+            <a
+              href={PROFILE_INFO.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full cwe-btn-secondary text-xs py-2"
+            >
+              <IconGithub size={16} />
+              <span>Visit GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Actions Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.10]">
+        <button
+          type="button"
+          onClick={onResumeClick}
+          className="cwe-btn-secondary text-xs"
+        >
+          <IconFileText size={16} className="text-[#45D6E6]" />
+          <span>Download ATS Resume (PDF)</span>
+        </button>
+
+        <div className="flex items-center gap-4 text-xs font-mono text-[#A7B2C0]">
+          <button
+            type="button"
+            onClick={onOpenPrivacyModal}
+            className="hover:text-[#F3F2ED] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#45D6E6] rounded"
+          >
+            Privacy &amp; Legal Policies
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={onOpenCookieBanner}
+            className="hover:text-[#F3F2ED] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#45D6E6] rounded"
+          >
+            Cookie Preferences
+          </button>
         </div>
       </div>
     </section>

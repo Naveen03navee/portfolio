@@ -55,13 +55,13 @@ export const StandardPortfolioView: React.FC<StandardPortfolioViewProps> = ({
         <div className="max-w-6xl mx-auto">
           <SectionHeading
             index="06"
-            eyebrow="Featured Projects"
+            eyebrow="Featured projects"
             title="Production Systems & Live Deployments"
             headingId="projects-heading"
             subtitle="Curated engineering implementations linked directly to live production deployments, source repositories, architectural diagrams, and real-time runtime checks."
           />
 
-          <div className="mt-9">
+          <div className="mt-8">
             <ProjectCardsGrid onSelectProject={onSelectProject} />
           </div>
         </div>

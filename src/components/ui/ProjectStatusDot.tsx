@@ -72,13 +72,6 @@ export const ProjectStatusDot: React.FC<ProjectStatusDotProps> = ({
       data-health-state={status}
       data-project-id={projectId}
     >
-      {config.pulse && (
-        <span
-          className="absolute -inset-1 rounded-full bg-[#D97706]/30 animate-ping opacity-70 pointer-events-none motion-reduce:hidden"
-          aria-hidden="true"
-        />
-      )}
-
       <span
         className={`relative inline-block w-2.5 h-2.5 rounded-full ring-2 ${config.colorBg} ${config.colorRing} transition-colors duration-editorial`}
         aria-hidden="true"

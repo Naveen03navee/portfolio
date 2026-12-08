@@ -45,10 +45,10 @@ export const ContactFooter2D: React.FC<ContactFooter2DProps> = ({
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 sm:p-7 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] flex flex-col justify-between space-y-5">
+          <div className="p-6 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] flex flex-col justify-between space-y-5">
             <div>
-              <span className="font-mono text-[11px] text-[#69716D] uppercase tracking-[0.12em]">
-                Direct Email
+              <span className="font-mono text-xs text-[#5B635F]">
+                Direct email
               </span>
               <p className="font-display text-lg text-[#252A2A] font-semibold mt-1.5 break-all">
                 {PROFILE_INFO.email}
@@ -59,7 +59,7 @@ export const ContactFooter2D: React.FC<ContactFooter2DProps> = ({
                 href={`mailto:${PROFILE_INFO.email}?subject=Engineering%20Opportunity`}
                 className="cwe-editorial-btn-primary flex-1 text-xs sm:text-sm"
               >
-                <IconMail size={15} />
+                <IconMail size={16} />
                 <span>Send Email</span>
               </a>
               <button
@@ -67,15 +67,15 @@ export const ContactFooter2D: React.FC<ContactFooter2DProps> = ({
                 onClick={handleCopyEmail}
                 className="cwe-editorial-btn-secondary text-xs sm:text-sm"
               >
-                {copiedEmail ? 'Copied to Clipboard' : 'Copy Email'}
+                {copiedEmail ? 'Copied' : 'Copy Email'}
               </button>
             </div>
           </div>
 
-          <div className="p-6 sm:p-7 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] flex flex-col justify-between space-y-5">
+          <div className="p-6 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] flex flex-col justify-between space-y-5">
             <div>
-              <span className="font-mono text-[11px] text-[#69716D] uppercase tracking-[0.12em]">
-                Repositories &amp; Resume
+              <span className="font-mono text-xs text-[#5B635F]">
+                Repositories &amp; resume
               </span>
               <p className="font-display text-lg text-[#252A2A] font-semibold mt-1.5">
                 github.com/{PROFILE_INFO.githubHandle}
@@ -88,7 +88,7 @@ export const ContactFooter2D: React.FC<ContactFooter2DProps> = ({
                 rel="noopener noreferrer"
                 className="cwe-editorial-btn-secondary flex-1 text-xs sm:text-sm"
               >
-                <IconGithub size={15} />
+                <IconGithub size={16} />
                 <span>GitHub Profile</span>
               </a>
               <a
@@ -96,16 +96,16 @@ export const ContactFooter2D: React.FC<ContactFooter2DProps> = ({
                 download="Naveen_B_Resume.pdf"
                 className="cwe-editorial-btn-secondary flex-1 text-xs sm:text-sm text-[#4A685D]"
               >
-                <IconFileText size={15} />
+                <IconFileText size={16} />
                 <span>ATS Resume (PDF)</span>
               </a>
             </div>
           </div>
         </div>
 
-        <footer className="pt-7 border-t border-[#E8E4DC] flex flex-wrap items-center justify-between gap-4 text-xs font-body text-[#69716D]">
+        <footer className="pt-6 border-t border-[#E8E4DC] flex flex-wrap items-center justify-between gap-4 text-xs font-body text-[#5B635F]">
           <div className="flex items-center gap-2">
-            <IconShield size={15} className="text-[#4A685D]" />
+            <IconShield size={16} className="text-[#4A685D]" />
             <span>{PROFILE_INFO.name} © 2026 · Bengaluru, India</span>
           </div>
           <div className="flex items-center gap-5">

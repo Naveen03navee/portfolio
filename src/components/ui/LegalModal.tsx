@@ -24,8 +24,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
   if (!isOpen) return null;
 
-  const headingCls = `font-display font-bold text-base ${
-    isLightMode ? 'text-[#252A2A]' : 'text-white'
+  const headingCls = `font-display font-semibold text-base ${
+    isLightMode ? 'text-[#252A2A]' : 'text-[#F3F2ED]'
   }`;
 
   return (
@@ -57,12 +57,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         >
           <div className="flex items-center gap-2.5">
             <IconShield
-              size={22}
+              size={18}
               className={isLightMode ? 'text-[#4A685D]' : 'text-[#45D6E6]'}
             />
             <h2
               id="legal-modal-title"
-              className={`text-lg sm:text-xl font-display font-bold ${
+              className={`text-lg sm:text-xl font-display font-semibold ${
                 isLightMode ? 'text-[#252A2A]' : 'text-[#F3F2ED]'
               }`}
             >
@@ -147,14 +147,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               isLightMode ? 'border-[#E8E4DC]' : 'border-white/[0.07]'
             }`}
           >
-            <span className={`font-mono text-xs ${isLightMode ? 'text-[#69716D]' : 'text-[#8B99AB]'}`}>
-              Bengaluru, India · Last Updated: November 2026
+            <span className={`font-mono text-xs ${isLightMode ? 'text-[#5B635F]' : 'text-[#8B99AB]'}`}>
+              Bengaluru, India · Last Updated: December 2026
             </span>
             <a
               href={`mailto:${PROFILE_INFO.email}?subject=Inquiry%20Regarding%20Portfolio`}
               className={isLightMode ? 'cwe-editorial-btn-primary text-xs' : 'cwe-btn-primary text-xs'}
             >
-              <IconMail size={15} /> Contact Data Controller
+              <IconMail size={16} /> Contact Data Controller
             </a>
           </div>
         </div>

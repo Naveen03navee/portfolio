@@ -24,13 +24,13 @@ export const ProjectArchitectureDiagram: React.FC<ProjectArchitectureDiagramProp
       aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-2 mb-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#525955]">
-          Architecture Pipeline
+        <span className="font-mono text-xs text-[#4A524E]">
+          Architecture pipeline
         </span>
         <span
-          className="h-1.5 w-8 rounded-full opacity-85"
+          className="h-1 w-6 rounded-full opacity-80"
           style={{
-            background: `linear-gradient(90deg, ${palette.primaryHex}, ${palette.secondaryHex})`,
+            backgroundColor: palette.primaryHex,
           }}
         />
       </div>

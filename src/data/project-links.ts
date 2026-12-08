@@ -33,13 +33,13 @@ export const PROJECT_ACCENT_PALETTES: Record<ProjectAccentTheme, ProjectAccentPa
   },
   violet: {
     theme: 'violet',
-    primaryHex: '#6D5A88',
+    primaryHex: '#3F525C',
     secondaryHex: '#B99B70',
-    borderClass: 'border-[#E3DED3] hover:border-[#B99B70]',
-    glowClass: 'shadow-[0_12px_36px_rgba(37,42,42,0.08)]',
-    badgeClass: 'bg-[#F0ECF5] text-[#564571] border-[#DDD5E8]',
+    borderClass: 'border-[#E3DED3] hover:border-[#66877B]',
+    glowClass: 'shadow-[0_4px_16px_rgba(37,42,42,0.05)]',
+    badgeClass: 'bg-[#EDEAE2] text-[#3F525C] border-[#D7D0C3]',
     primaryBtnClass: 'cwe-editorial-btn-primary',
-    textAccentClass: 'text-[#5A4875]',
+    textAccentClass: 'text-[#3F525C]',
   },
   emerald: {
     theme: 'emerald',

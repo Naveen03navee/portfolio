@@ -47,33 +47,33 @@ export const LocationDetailDrawer: React.FC<LocationDetailDrawerProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-end bg-obsidian-950/80 backdrop-blur-md p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-end bg-[#0B1017]/80 backdrop-blur-md p-4 sm:p-6"
     >
       <div
         ref={drawerRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-obsidian-900 border border-white/20 p-6 sm:p-8 shadow-2xl focus:outline-none"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#101722] border border-white/[0.12] p-5 sm:p-8 shadow-2xl focus:outline-none"
       >
         {/* Header with Close */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-white/[0.10] mb-6">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan" />
-            <span className="font-mono text-xs text-accent-cyan tracking-wider uppercase">
-              LOCATION 0{activeLocation.index} // ARCHITECTURAL INSPECTION
+            <span className="w-2 h-2 rounded-full bg-[#45D6E6]" aria-hidden="true" />
+            <span className="font-mono text-xs text-[#45D6E6] tabular-nums">
+              Station 0{activeLocation.index} · Architectural inspection
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-titanium-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.10] text-[#A7B2C0] hover:text-[#F3F2ED] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45D6E6]"
             aria-label="Close inspection drawer"
           >
-            <IconClose size={18} />
+            <IconClose size={16} />
           </button>
         </div>
 
         {/* Section Content Rendering */}
-        <div className="space-y-6">
+        <div>
           {activeLocation.id === 'gateway' && (
             <Location01Gateway
               onExploreClick={onClose}
@@ -113,4 +113,3 @@ export const LocationDetailDrawer: React.FC<LocationDetailDrawerProps> = ({
     </div>
   );
 };
-

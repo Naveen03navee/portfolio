@@ -32,10 +32,10 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
     <aside
       aria-label="Cookie and Privacy Consent"
       role="region"
-      className={`fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-lg z-[35] backdrop-blur-xl rounded-2xl p-5 shadow-2xl font-body border ${
+      className={`fixed left-4 right-4 md:left-auto md:right-6 md:max-w-md z-[35] backdrop-blur-xl rounded-2xl p-5 shadow-2xl font-body border ${
         isLightMode
-          ? 'bg-[#FFFFFF]/96 border-[#E3DED3] text-[#252A2A]'
-          : 'bg-[#101722]/95 border-white/[0.1] text-[#F3F2ED]'
+          ? 'bottom-4 md:bottom-6 bg-[#FFFFFF]/96 border-[#E3DED3] text-[#252A2A]'
+          : 'top-20 lg:top-auto lg:bottom-6 bg-[#101722]/95 border-white/[0.12] text-[#F3F2ED]'
       }`}
     >
       <div className="flex items-start gap-3.5">
@@ -127,14 +127,14 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-4 space-y-2">
             {!showPreferences ? (
-              <>
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={onRejectAll}
-                  className={`flex-1 min-w-[120px] text-xs py-2 text-center ${
-                    isLightMode ? 'cwe-editorial-btn-secondary min-h-[38px]' : 'cwe-btn-secondary'
+                  className={`text-xs py-2 text-center ${
+                    isLightMode ? 'cwe-editorial-btn-secondary min-h-[40px]' : 'cwe-btn-secondary'
                   }`}
                 >
                   Reject All
@@ -142,64 +142,67 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
                 <button
                   type="button"
                   onClick={onAcceptAll}
-                  className={`flex-1 min-w-[120px] text-xs py-2 text-center ${
-                    isLightMode ? 'cwe-editorial-btn-primary min-h-[38px]' : 'cwe-btn-primary'
+                  className={`text-xs py-2 text-center ${
+                    isLightMode ? 'cwe-editorial-btn-primary min-h-[40px]' : 'cwe-btn-primary'
                   }`}
                 >
                   Accept All
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setShowPreferences(true)}
-                  className={`px-3 py-2 text-xs underline underline-offset-4 rounded ${
-                    isLightMode
-                      ? 'text-[#525955] hover:text-[#252A2A]'
-                      : 'text-[#A7B2C0] hover:text-[#F3F2ED]'
-                  }`}
-                >
-                  Customize
-                </button>
-              </>
+              </div>
             ) : (
-              <>
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onSaveCustom(analyticsEnabled)}
                   className={`flex-1 text-xs py-2 ${
-                    isLightMode ? 'cwe-editorial-btn-primary min-h-[38px]' : 'cwe-btn-primary'
+                    isLightMode ? 'cwe-editorial-btn-primary min-h-[40px]' : 'cwe-btn-primary'
                   }`}
                 >
-                  <IconCheck size={14} /> Save Preferences
+                  <IconCheck size={16} /> Save Preferences
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowPreferences(false)}
                   className={`text-xs py-2 ${
-                    isLightMode ? 'cwe-editorial-btn-secondary min-h-[38px]' : 'cwe-btn-secondary'
+                    isLightMode ? 'cwe-editorial-btn-secondary min-h-[40px]' : 'cwe-btn-secondary'
                   }`}
                 >
                   Back
                 </button>
-              </>
+              </div>
             )}
           </div>
 
           <div
-            className={`mt-3 flex items-center gap-2.5 text-[11px] ${
-              isLightMode ? 'text-[#69716D]' : 'text-[#8B99AB]'
+            className={`mt-3 flex flex-wrap items-center justify-between gap-2 text-xs ${
+              isLightMode ? 'text-[#5B635F]' : 'text-[#8B99AB]'
             }`}
           >
-            <button
-              type="button"
-              onClick={onOpenPrivacyModal}
-              className={`underline underline-offset-2 rounded ${
-                isLightMode ? 'hover:text-[#252A2A]' : 'hover:text-[#F3F2ED]'
-              }`}
-            >
-              Privacy Policy &amp; DSAR Deletion
-            </button>
-            <span aria-hidden="true">·</span>
-            <span>Zero Dark Patterns Guarantee</span>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenPrivacyModal}
+                className={`underline underline-offset-2 rounded ${
+                  isLightMode ? 'hover:text-[#252A2A]' : 'hover:text-[#F3F2ED]'
+                }`}
+              >
+                Privacy Policy &amp; DSAR Deletion
+              </button>
+              {!showPreferences && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowPreferences(true)}
+                    className={`underline underline-offset-2 rounded ${
+                      isLightMode ? 'hover:text-[#252A2A]' : 'hover:text-[#F3F2ED]'
+                    }`}
+                  >
+                    Customize
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>

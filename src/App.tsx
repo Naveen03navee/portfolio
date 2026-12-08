@@ -34,12 +34,14 @@ import { Location06Skyline } from './components/sections/Location06Skyline.js';
 export const App: React.FC = () => {
   const {
     isSupported: isWebGLSupported,
+    isBigScreenEligible,
     isEnabled: is3DEnabled,
     setMode: set3DMode,
     fallbackTo2D,
   } = useWebGLProbe();
 
-  const is3DActive = isWebGLSupported && is3DEnabled;
+  const is3DAvailable = isWebGLSupported && isBigScreenEligible;
+  const is3DActive = is3DAvailable && is3DEnabled;
   const { progress, activeLocation, active2DSectionId, isReducedMotion, jumpToLocation } =
     useScrollJourney({
       is3DActive,
@@ -140,7 +142,7 @@ export const App: React.FC = () => {
         active2DSectionId={active2DSectionId}
         onJumpToLocation={jumpToLocation}
         is3DEnabled={is3DEnabled}
-        isWebGLSupported={isWebGLSupported}
+        isWebGLSupported={is3DAvailable}
         onSet3DMode={handleSet3DMode}
         onOpenResumeModal={handleOpenResume}
         onOpenRecruiterView={handleOpenRecruiterView}

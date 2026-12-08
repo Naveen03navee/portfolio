@@ -67,10 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         data-no-print="true"
-        className={`fixed top-0 left-0 right-0 z-40 h-[70px] px-4 sm:px-6 lg:px-8 flex items-center transition-colors duration-editorial ${
+        className={`fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-6 lg:px-8 flex items-center transition-colors duration-editorial ${
           isLightMode
             ? 'bg-[#F5F3EE]/95 backdrop-blur-md border-b border-[#E3DED3] text-[#252A2A]'
-            : 'bg-[#0B1017]/95 backdrop-blur-md border-b border-white/[0.12] text-[#F3F2ED]'
+            : 'bg-[#0B1017]/95 backdrop-blur-md border-b border-white/[0.10] text-[#F3F2ED]'
         }`}
       >
         <div className="w-full max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -94,15 +94,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <div className="leading-tight">
               <span
-                className={`font-display font-bold text-sm block ${
+                className={`font-display font-semibold text-sm block ${
                   isLightMode ? 'text-[#252A2A]' : 'text-[#F3F2ED]'
                 }`}
               >
                 {PROFILE_INFO.name}
               </span>
               <span
-                className={`font-body text-[11px] font-medium block ${
-                  isLightMode ? 'text-[#525955]' : 'text-[#CBD5E1]'
+                className={`font-body text-xs block ${
+                  isLightMode ? 'text-[#525955]' : 'text-[#A7B2C0]'
                 }`}
               >
                 Full-Stack AI Engineer
@@ -138,20 +138,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
           )}
 
-          {/* Desktop Action Strip (Single compact row, consistent 40px button heights) */}
+          {/* Desktop & Large Tablet Action Strip (Single compact row, consistent 36px button heights) */}
           <div
-            className={`${
-              is3DActive ? 'hidden md:flex' : 'hidden xl:flex'
-            } items-center gap-2 shrink-0`}
+            className="hidden lg:flex items-center gap-2 shrink-0"
           >
-            {isWebGLSupported ? (
+            {isWebGLSupported && (
               <div
                 role="group"
                 aria-label="Portfolio presentation mode"
-                className={`inline-flex items-center h-10 rounded-lg border p-0.5 ${
+                className={`inline-flex items-center h-9 rounded-lg border p-0.5 ${
                   isLightMode
                     ? 'border-[#E3DED3] bg-[#EDEAE2]'
-                    : 'border-white/[0.12] bg-[#101722]'
+                    : 'border-white/[0.10] bg-[#101722]'
                 }`}
               >
                 <button
@@ -166,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         : 'text-[#A7B2C0] hover:text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
                   }`}
                 >
-                  <IconCompass size={13} aria-hidden="true" />
+                  <IconCompass size={16} aria-hidden="true" />
                   <span>3D Cinematic</span>
                 </button>
                 <button
@@ -175,23 +173,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-pressed={!is3DEnabled}
                   className={`inline-flex items-center h-8 px-3 rounded-md text-xs font-body font-medium transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
                     !is3DEnabled
-                      ? 'bg-white text-[#252A2A] font-semibold shadow-sm focus-visible:ring-[#4A685D]'
+                      ? 'bg-white text-[#252A2A] font-semibold focus-visible:ring-[#4A685D]'
                       : 'text-[#A7B2C0] hover:text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
                   }`}
                 >
                   <span>2D Portfolio</span>
                 </button>
               </div>
-            ) : (
-              <span
-                className={`inline-flex items-center h-10 px-3 rounded-lg border text-xs font-body font-medium ${
-                  isLightMode
-                    ? 'border-[#E3DED3] bg-[#EDEAE2] text-[#252A2A]'
-                    : 'border-white/[0.12] bg-[#101722] text-[#A7B2C0]'
-                }`}
-              >
-                2D Portfolio
-              </span>
             )}
 
             {onOpenRecruiterView && (
@@ -199,15 +187,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 data-testid="recruiter-view-btn"
                 onClick={(e) => onOpenRecruiterView(e.currentTarget)}
-                className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-xs font-body font-semibold border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
+                className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-body font-medium border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
                   isLightMode
                     ? 'border-[#D5C9B4] bg-[#F4EEE4] hover:bg-[#EAE1D2] text-[#785E37] focus-visible:ring-[#4A685D]'
-                    : 'border-[#D5B477]/35 bg-[#D5B477]/12 hover:bg-[#D5B477]/22 text-[#E5C98E] focus-visible:ring-[#D5B477]'
+                    : 'border-[#D5B477]/30 bg-[#D5B477]/10 hover:bg-[#D5B477]/20 text-[#E5C98E] focus-visible:ring-[#D5B477]'
                 }`}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isLightMode ? 'bg-[#B99B70]' : 'bg-[#D5B477]'
+                    isLightMode ? 'bg-[#785E37]' : 'bg-[#D5B477]'
                   }`}
                   aria-hidden="true"
                 />
@@ -219,14 +207,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenResumeModal}
-              className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-xs font-body font-medium border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
+              className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-body font-medium border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
                 isLightMode
                   ? 'border-[#E3DED3] bg-white hover:bg-[#EDEAE2] text-[#252A2A] focus-visible:ring-[#4A685D]'
-                  : 'border-white/[0.12] bg-[#141D29] hover:bg-[#1A2532] text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
+                  : 'border-white/[0.10] bg-[#141D29] hover:bg-[#1A2532] text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
               }`}
             >
               <IconFileText
-                size={14}
+                size={16}
                 className={isLightMode ? 'text-[#4A685D]' : 'text-[#45D6E6]'}
               />
               <span>Resume</span>
@@ -237,13 +225,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={GITHUB_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-xs font-body font-medium border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
+              className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-body font-medium border transition-colors duration-editorial focus-visible:outline-none focus-visible:ring-2 ${
                 isLightMode
                   ? 'border-[#E3DED3] bg-white hover:bg-[#EDEAE2] text-[#525955] hover:text-[#252A2A] focus-visible:ring-[#4A685D]'
-                  : 'border-white/[0.12] bg-[#101722] hover:bg-white/[0.08] text-[#A7B2C0] hover:text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
+                  : 'border-white/[0.10] bg-[#101722] hover:bg-white/[0.08] text-[#A7B2C0] hover:text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
               }`}
             >
-              <IconGithub size={14} />
+              <IconGithub size={16} />
               <span>GitHub</span>
               <span className="sr-only"> Naveen B profile (opens in new tab)</span>
             </a>
@@ -259,20 +247,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-controls="mobile-nav-drawer"
             onClick={() => setIsMobileMenuOpen(true)}
             className={`${
-              is3DActive ? 'md:hidden' : 'xl:hidden'
+              is3DActive ? 'lg:hidden' : 'xl:hidden'
             } inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-3 rounded-lg border text-sm font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${
               isLightMode
                 ? 'border-[#E3DED3] bg-white hover:bg-[#EDEAE2] text-[#252A2A] focus-visible:ring-[#4A685D]'
-                : 'border-white/[0.14] bg-[#141D29] hover:bg-[#1A2532] text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
+                : 'border-white/[0.10] bg-[#141D29] hover:bg-[#1A2532] text-[#F3F2ED] focus-visible:ring-[#45D6E6]'
             }`}
           >
             <svg
-              width={18}
-              height={18}
+              width={16}
+              height={16}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -324,42 +312,44 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Experience Mode Group */}
               <div className="space-y-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#69716D] block">
-                  Experience Mode
-                </span>
                 {isWebGLSupported && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        onSet3DMode(true);
-                      }}
-                      aria-pressed={is3DEnabled}
-                      className={`min-h-[44px] px-3 rounded-lg border text-sm font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
-                        is3DEnabled
-                          ? 'bg-[#4A685D] border-[#4A685D] text-white font-semibold'
-                          : 'bg-white border-[#E3DED3] text-[#252A2A] hover:bg-[#EDEAE2]'
-                      }`}
-                    >
-                      3D Cinematic
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        onSet3DMode(false);
-                      }}
-                      aria-pressed={!is3DEnabled}
-                      className={`min-h-[44px] px-3 rounded-lg border text-sm font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
-                        !is3DEnabled
-                          ? 'bg-[#4A685D] border-[#4A685D] text-white font-semibold'
-                          : 'bg-white border-[#E3DED3] text-[#252A2A] hover:bg-[#EDEAE2]'
-                      }`}
-                    >
-                      2D Portfolio
-                    </button>
-                  </div>
+                  <>
+                    <span className="font-mono text-xs text-[#5B635F] block">
+                      Experience mode
+                    </span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          onSet3DMode(true);
+                        }}
+                        aria-pressed={is3DEnabled}
+                        className={`min-h-[44px] px-3 rounded-lg border text-sm font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
+                          is3DEnabled
+                            ? 'bg-[#4A685D] border-[#4A685D] text-white font-semibold'
+                            : 'bg-white border-[#E3DED3] text-[#252A2A] hover:bg-[#EDEAE2]'
+                        }`}
+                      >
+                        3D Cinematic
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          onSet3DMode(false);
+                        }}
+                        aria-pressed={!is3DEnabled}
+                        className={`min-h-[44px] px-3 rounded-lg border text-sm font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
+                          !is3DEnabled
+                            ? 'bg-[#4A685D] border-[#4A685D] text-white font-semibold'
+                            : 'bg-white border-[#E3DED3] text-[#252A2A] hover:bg-[#EDEAE2]'
+                        }`}
+                      >
+                        2D Portfolio
+                      </button>
+                    </div>
+                  </>
                 )}
 
                 {onOpenRecruiterView && (
@@ -380,8 +370,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* 2D Portfolio Sections */}
               {!is3DActive && (
-                <nav aria-label="Mobile Portfolio Sections" className="space-y-1.5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#69716D] block mb-2">
+                <nav aria-label="Mobile Portfolio Sections" className="space-y-1">
+                  <span className="font-mono text-xs text-[#5B635F] block mb-2">
                     Sections
                   </span>
                   {NAV_ITEMS_2D.map((item) => {

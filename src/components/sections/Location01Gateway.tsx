@@ -22,70 +22,65 @@ export const Location01Gateway: React.FC<Location01GatewayProps> = ({
     <section
       id="location-gateway"
       aria-label="Location 01: The Grand City Gateway"
-      className="min-h-screen flex items-center justify-center relative px-4 md:px-8 py-24"
+      className="space-y-6"
     >
-      <div className="w-full max-w-4xl mx-auto z-10">
-        <div className="p-8 md:p-12 rounded-3xl bg-obsidian-950/80 backdrop-blur-xl border border-white/15 shadow-2xl">
-          {/* Status badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>AVAILABLE FOR FULL-STACK AI & SYSTEMS ENGINEERING ROLES</span>
-          </div>
+      {/* Availability status */}
+      <div className="inline-flex items-center gap-2 text-xs font-mono text-[#4CC38A]">
+        <span className="w-2 h-2 rounded-full bg-[#4CC38A]" aria-hidden="true" />
+        <span>Available for Full-Stack AI &amp; Systems Engineering roles</span>
+      </div>
 
-          {/* Heading */}
-          <div className="space-y-3">
-            <p className="font-mono text-xs tracking-widest text-accent-cyan uppercase">
-              LOCATION 01 // THE GRAND CITY GATEWAY
-            </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-black tracking-tight text-white uppercase leading-none">
-              {PROFILE_INFO.name}
-            </h1>
-            <p className="text-lg md:text-2xl font-display font-bold text-accent-cyan tracking-wide">
-              FULL-STACK AI ENGINEER
-            </p>
-            <p className="text-sm md:text-base font-mono text-titanium-300">
-              AI AUTOMATION & SYSTEMS DEVELOPER // BENGALURU, INDIA
-            </p>
-          </div>
+      {/* Heading */}
+      <div className="space-y-2">
+        <p className="font-mono text-xs text-[#45D6E6] tabular-nums">
+          Station 01 · The Grand City Gateway
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-display font-semibold tracking-[-0.02em] text-[#F3F2ED] leading-tight">
+          {PROFILE_INFO.name}
+        </h1>
+        <p className="text-lg sm:text-xl font-display font-medium text-[#45D6E6]">
+          Full-Stack AI Engineer
+        </p>
+        <p className="text-sm font-mono text-[#A7B2C0]">
+          AI Automation &amp; Systems Developer · Bengaluru, India
+        </p>
+      </div>
 
-          {/* Narrative */}
-          <p className="mt-6 text-sm md:text-base text-titanium-300 leading-relaxed max-w-2xl font-body">
-            Building intelligent applications, AI-powered systems, automation workflows, and production-grade software.
-            Specializing in grounded RAG architectures, deterministic validation gates, and containerized microservice deployments.
-          </p>
+      {/* Narrative */}
+      <p className="text-sm sm:text-base text-[#A7B2C0] leading-relaxed max-w-2xl font-body">
+        Engineering grounded RAG pipelines, containerized Python and Node.js microservices,
+        and interactive production web platforms.
+      </p>
 
-          {/* Direct Actions */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 md:gap-4 pt-6 border-t border-white/10">
-            <button
-              type="button"
-              onClick={onExploreClick}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-cyan hover:bg-cyan-400 text-obsidian-950 font-mono text-xs font-bold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan shadow-lg shadow-accent-cyan/20"
-            >
-              <span>EXPLORE MY WORK</span>
-              <IconArrowRight size={16} />
-            </button>
+      {/* Direct Actions */}
+      <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/[0.10]">
+        <button
+          type="button"
+          onClick={onExploreClick}
+          className="cwe-btn-primary text-xs"
+        >
+          <span>Explore My Work</span>
+          <IconArrowRight size={16} />
+        </button>
 
-            <button
-              type="button"
-              onClick={onResumeClick}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-mono text-xs font-semibold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-            >
-              <IconFileText size={16} className="text-accent-cyan" />
-              <span>VIEW RESUME</span>
-            </button>
+        <button
+          type="button"
+          onClick={onResumeClick}
+          className="cwe-btn-secondary text-xs"
+        >
+          <IconFileText size={16} className="text-[#45D6E6]" />
+          <span>View Resume</span>
+        </button>
 
-            <button
-              type="button"
-              onClick={onContactClick}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian-900/80 hover:bg-obsidian-800 border border-white/15 text-titanium-300 hover:text-white font-mono text-xs font-semibold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-            >
-              <IconMail size={16} />
-              <span>CONTACT ME</span>
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={onContactClick}
+          className="cwe-btn-secondary text-xs"
+        >
+          <IconMail size={16} />
+          <span>Contact Me</span>
+        </button>
       </div>
     </section>
   );
 };
-

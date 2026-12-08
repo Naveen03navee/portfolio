@@ -33,14 +33,14 @@ export const AboutAndSkills2D: React.FC = () => {
               title="Engineering Focus & System Reliability"
               headingId="about-heading"
             />
-            <p className="text-base text-[#525955] leading-relaxed font-body">
+            <p className="text-base text-[#4A524E] leading-relaxed font-body">
               {PROFILE_INFO.summary}
             </p>
           </div>
 
-          <div className="lg:col-span-5 p-6 sm:p-7 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] space-y-4">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#785E37]">
-              Core Engineering Pillars
+          <div className="lg:col-span-5 p-6 rounded-xl bg-[#F5F3EE] border border-[#E3DED3] space-y-4">
+            <h3 className="font-mono text-xs font-medium text-[#785E37]">
+              Core engineering pillars
             </h3>
             <ul className="space-y-3 text-sm text-[#252A2A] font-body leading-relaxed">
               <li className="flex items-start gap-2.5">
@@ -69,13 +69,13 @@ export const AboutAndSkills2D: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <SectionHeading
             index="03"
-            eyebrow="Technical Skills"
+            eyebrow="Technical skills"
             title="Production Capabilities & Stack Taxonomy"
             headingId="skills-heading"
           />
 
           <div
-            className="mt-7 mb-8 flex flex-wrap gap-2"
+            className="mt-6 mb-8 flex flex-wrap gap-2"
             role="tablist"
             aria-label="Filter technical skills by domain"
           >
@@ -84,10 +84,10 @@ export const AboutAndSkills2D: React.FC = () => {
               role="tab"
               aria-selected={selectedDomain === 'ALL'}
               onClick={() => setSelectedDomain('ALL')}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-body font-medium transition-colors duration-editorial min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-body font-medium transition-colors duration-editorial min-h-[40px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
                 selectedDomain === 'ALL'
                   ? 'bg-[#4A685D] text-white font-semibold'
-                  : 'bg-[#FFFFFF] text-[#525955] hover:text-[#252A2A] border border-[#E3DED3]'
+                  : 'bg-[#FFFFFF] text-[#4A524E] hover:text-[#252A2A] border border-[#E3DED3]'
               }`}
             >
               All Domains ({TECHNICAL_CATEGORIES.length})
@@ -102,7 +102,7 @@ export const AboutAndSkills2D: React.FC = () => {
                 className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-body font-medium transition-colors duration-editorial min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A685D] ${
                   selectedDomain === cat.domain
                     ? 'bg-[#4A685D] text-white font-semibold'
-                    : 'bg-[#FFFFFF] text-[#525955] hover:text-[#252A2A] border border-[#E3DED3]'
+                    : 'bg-[#FFFFFF] text-[#4A524E] hover:text-[#252A2A] border border-[#E3DED3]'
                 }`}
               >
                 {cat.domain}
@@ -114,13 +114,13 @@ export const AboutAndSkills2D: React.FC = () => {
             {filteredCategories.map((cat) => (
               <div
                 key={cat.domain}
-                className="p-6 rounded-xl bg-[#FFFFFF] border border-[#E3DED3] flex flex-col justify-between shadow-[0_4px_16px_rgba(37,42,42,0.04)]"
+                className="p-6 rounded-xl bg-[#FFFFFF] border border-[#E3DED3] flex flex-col justify-between shadow-[0_2px_8px_rgba(37,42,42,0.04)]"
               >
                 <div>
-                  <h3 className="font-display font-bold text-[#252A2A] text-lg tracking-[-0.01em]">
+                  <h3 className="font-display font-semibold text-[#252A2A] text-lg">
                     {cat.domain}
                   </h3>
-                  <p className="text-sm text-[#69716D] mt-1.5 leading-relaxed font-body">
+                  <p className="text-sm text-[#5B635F] mt-1.5 leading-relaxed font-body">
                     {cat.description}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export const AboutAndSkills2D: React.FC = () => {
                   {cat.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-md bg-[#F5F3EE] border border-[#E3DED3] text-[11px] font-mono text-[#525955]"
+                      className="px-2.5 py-1 rounded-md bg-[#F5F3EE] border border-[#E3DED3] text-xs font-mono text-[#4A524E]"
                     >
                       {skill}
                     </span>

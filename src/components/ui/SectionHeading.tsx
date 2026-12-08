@@ -1,6 +1,6 @@
 /**
  * @file clients/portfolio/src/components/ui/SectionHeading.tsx
- * @description Warm editorial light section heading pairing restrained monospace indices
+ * @description Warm editorial light section heading pairing sentence-case monospace indices
  * with Manrope display headlines and Inter secondary copy.
  */
 
@@ -23,14 +23,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 }) => {
   return (
     <div className="max-w-3xl">
-      <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.12em] uppercase">
-        <span className="text-[#4A685D] font-semibold">{index}</span>
+      <div className="flex items-center gap-2.5 font-mono text-xs tabular-nums">
+        <span className="text-[#4A685D] font-medium">{index}</span>
         <span className="h-px w-5 bg-[#E3DED3]" aria-hidden="true" />
-        <span className="text-[#525955]">{eyebrow}</span>
+        <span className="text-[#5B635F]">{eyebrow}</span>
       </div>
       <h2
         id={headingId}
-        className="mt-2.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#252A2A] leading-tight"
+        className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#252A2A] leading-tight"
       >
         {title}
       </h2>

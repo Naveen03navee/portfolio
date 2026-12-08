@@ -77,16 +77,16 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
         <header className="border-b border-[#E8E4DC] pb-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4A685D] font-semibold block">
-                Candidate Dossier
+              <span className="font-mono text-xs text-[#4A685D] font-medium block">
+                Candidate dossier
               </span>
               <h2
                 id="recruiter-quick-view-title"
-                className="text-2xl sm:text-4xl font-display font-bold tracking-[-0.025em] text-[#252A2A] mt-1"
+                className="text-2xl sm:text-3xl font-display font-semibold text-[#252A2A] mt-1"
               >
                 {PROFILE_INFO.name}
               </h2>
-              <p className="mt-1 text-sm sm:text-base text-[#69716D] font-body">
+              <p className="mt-1 text-sm sm:text-base text-[#5B635F] font-body">
                 Full-Stack AI Engineer · {PROFILE_INFO.location}
               </p>
             </div>
@@ -159,13 +159,13 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
         <section className="py-6 border-b border-[#E8E4DC]" aria-labelledby="recruiter-summary-heading">
           <h3
             id="recruiter-summary-heading"
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D] mb-2.5"
+            className="font-mono text-xs font-medium text-[#4A685D] mb-2.5"
           >
-            Professional Summary
+            Professional summary
           </h3>
           <p
             id="recruiter-quick-view-summary"
-            className="text-[15px] text-[#252A2A] leading-relaxed max-w-4xl"
+            className="text-sm sm:text-base text-[#252A2A] leading-relaxed max-w-4xl"
           >
             {PROFILE_INFO.summary}
           </p>
@@ -176,9 +176,9 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
           <section className="lg:col-span-7" aria-labelledby="recruiter-exp-heading">
             <h3
               id="recruiter-exp-heading"
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D] mb-4"
+              className="font-mono text-xs font-medium text-[#4A685D] mb-4"
             >
-              Professional Experience
+              Professional experience
             </h3>
             {EXPERIENCE_DATA.map((exp, idx) => (
               <div key={idx} className="pl-4 border-l-2 border-[#B99B70] space-y-2.5">
@@ -191,16 +191,16 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
                       {exp.company} · {exp.location}
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-[#69716D]">{exp.period}</span>
+                  <span className="font-mono text-xs text-[#5B635F] tabular-nums">{exp.period}</span>
                 </div>
 
-                <ul className="space-y-1.5 text-sm text-[#525955] leading-relaxed list-disc pl-4 marker:text-[#66877B]">
+                <ul className="space-y-1.5 text-sm text-[#4A524E] leading-relaxed list-disc pl-4 marker:text-[#66877B]">
                   {exp.description.map((bullet, bIdx) => (
                     <li key={bIdx}>{bullet}</li>
                   ))}
                 </ul>
 
-                <p className="font-mono text-xs text-[#69716D] pt-1">
+                <p className="font-mono text-xs text-[#5B635F] pt-1">
                   Stack: <span className="text-[#252A2A]">{exp.technologies.join(' · ')}</span>
                 </p>
               </div>
@@ -210,7 +210,7 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
           <section className="lg:col-span-5" aria-labelledby="recruiter-edu-heading">
             <h3
               id="recruiter-edu-heading"
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D] mb-4"
+              className="font-mono text-xs font-medium text-[#4A685D] mb-4"
             >
               Education
             </h3>
@@ -224,12 +224,12 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
                     <h4 className="font-display font-semibold text-[#252A2A] text-sm sm:text-base">
                       {edu.degree}
                     </h4>
-                    <span className="font-mono text-xs text-[#785E37] shrink-0">
+                    <span className="font-mono text-xs text-[#785E37] shrink-0 tabular-nums">
                       {edu.period}
                     </span>
                   </div>
                   <p className="text-sm font-medium text-[#4A685D] mt-0.5">{edu.institution}</p>
-                  <p className="text-xs text-[#69716D] mt-1 leading-relaxed">{edu.focus}</p>
+                  <p className="text-xs text-[#5B635F] mt-1 leading-relaxed">{edu.focus}</p>
                 </div>
               ))}
             </div>
@@ -241,11 +241,11 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3
               id="recruiter-projects-heading"
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D]"
+              className="font-mono text-xs font-medium text-[#4A685D]"
             >
-              Signature Projects
+              Signature projects
             </h3>
-            <span className="font-mono text-[11px] text-[#69716D]">
+            <span className="font-mono text-xs text-[#5B635F]">
               Runtime verified via status dot
             </span>
           </div>
@@ -328,9 +328,9 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
         <section className="py-6 border-b border-[#E8E4DC]" aria-labelledby="recruiter-skills-heading">
           <h3
             id="recruiter-skills-heading"
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D] mb-4"
+            className="font-mono text-xs font-medium text-[#4A685D] mb-4"
           >
-            Technical Skills
+            Technical skills
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
             {TECHNICAL_CATEGORIES.map((cat) => (
@@ -341,7 +341,7 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
                 <h4 className="font-display font-semibold text-sm text-[#252A2A]">
                   {cat.domain}
                 </h4>
-                <p className="mt-1 font-body text-xs sm:text-sm text-[#69716D] leading-relaxed">
+                <p className="mt-1 font-body text-xs sm:text-sm text-[#5B635F] leading-relaxed">
                   {cat.skills.join(' · ')}
                 </p>
               </div>
@@ -353,11 +353,11 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
         <section className="pt-6" aria-labelledby="recruiter-contact-heading">
           <h3
             id="recruiter-contact-heading"
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A685D] mb-3"
+            className="font-mono text-xs font-medium text-[#4A685D] mb-3"
           >
             Contact
           </h3>
-          <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#525955]">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[#4A524E]">
             <p>
               <strong className="text-[#252A2A] font-medium">{PROFILE_INFO.name}</strong> ·{' '}
               {PROFILE_INFO.location} ·{' '}
@@ -368,7 +368,7 @@ export const RecruiterQuickView: React.FC<RecruiterQuickViewProps> = ({
                 {PROFILE_INFO.email}
               </a>
             </p>
-            <p className="font-mono text-xs text-[#69716D]">
+            <p className="font-mono text-xs text-[#5B635F]">
               github.com/{PROFILE_INFO.githubHandle}
             </p>
           </div>
